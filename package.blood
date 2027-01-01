@@ -1,0 +1,6 @@
+Package {
+    name: "bloodlab"
+    src: "src"
+    entry: "bloodlab.main"
+    deps: []
+}
