@@ -1,0 +1,41 @@
+namespace bloodlab
+
+pub enum Severity {
+    Critical,
+    Warning,
+    Info,
+}
+
+/// Conservative keyword classifier for learning and demo use only.
+pub fn classify(line: str) -> Severity {
+    let value = line.to_lowercase()
+    if value.contains("malware") || value.contains("ransomware") || value.contains("credential theft") {
+        Severity.Critical
+    } else if value.contains("failed login") || value.contains("denied") || value.contains("suspicious") {
+        Severity.Warning
+    } else {
+        Severity.Info
+    }
+}
+
+pub fn severity_label(level: Severity) -> str {
+    match level {
+        .Critical => "CRITICAL",
+        .Warning => "WARNING",
+        .Info => "INFO",
+    }
+}
+
+pub fn main() -> u8 { 0 }
+
+test "malware is critical" {
+    assert severity_label(classify("malware detected")) == "CRITICAL"
+}
+
+test "failed login is a warning" {
+    assert severity_label(classify("failed login for admin")) == "WARNING"
+}
+
+test "normal event is info" {
+    assert severity_label(classify("service started")) == "INFO"
+}
